@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mauricio Gutierrez | Portal de facturas</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f5;
+      --ink: #171b23;
+      --muted: #68707d;
+      --soft: #8b93a0;
+      --line: #dde2e8;
+      --line-strong: #c6ccd5;
+      --primary: #162033;
+      --primary-2: #24324a;
+      --accent: #8f7441;
+      --danger: #a23b33;
+      --danger-bg: #fbeceb;
+      --warning: #916414;
+      --warning-bg: #fff4d8;
+      --success: #1f7359;
+      --success-bg: #e7f4ef;
+      --info: #315f86;
+      --info-bg: #e8f1f8;
+      --shadow: 0 18px 48px rgba(23, 27, 35, .08);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .shell {
+      width: min(1500px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 24px 0 34px;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .identity {
+      display: flex;
+      min-width: 0;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .mark {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--primary);
+      font-weight: 850;
+      letter-spacing: 0;
+      flex: 0 0 auto;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    .brand-name {
+      margin-bottom: 5px;
+      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      line-height: 1;
+      letter-spacing: 0;
+      font-weight: 820;
+    }
+
+    .subtitle {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .96rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 9px;
+    }
+
+    .btn {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 13px;
+      border-radius: 7px;
+      color: #fff;
+      background: var(--primary);
+      font-weight: 760;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--primary-2);
+    }
+
+    .btn.secondary {
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn.secondary:hover,
+    .icon-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn.warn {
+      background: var(--danger);
+    }
+
+    .btn.ghost {
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .icon-btn {
+      min-width: 36px;
+      height: 36px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 10px;
+      border-radius: 7px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-weight: 760;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 392px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      padding-top: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-panel {
+      position: sticky;
+      top: 16px;
+      padding: 18px;
+    }
+
+    .section-title {
+      margin-bottom: 14px;
+      color: var(--ink);
+      font-size: .9rem;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      font-weight: 850;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 790;
+      text-transform: uppercase;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      padding: 9px 10px;
+      color: var(--ink);
+      background: var(--surface);
+      outline: none;
+    }
+
+    textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(22, 32, 51, .12);
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .content {
+      display: grid;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      min-height: 105px;
+      display: grid;
+      align-content: space-between;
+      gap: 9px;
+      padding: 15px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(23, 27, 35, .055);
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: .74rem;
+      font-weight: 830;
+      text-transform: uppercase;
+    }
+
+    .metric strong {
+      font-size: clamp(1.22rem, 1.8vw, 1.75rem);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .metric small {
+      color: var(--soft);
+      font-weight: 660;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(230px, 1.2fr) repeat(4, minmax(120px, .55fr));
+      gap: 10px;
+      align-items: end;
+      padding: 14px;
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 14px 14px;
+    }
+
+    .chip {
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 11px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: #f7f8fa;
+      border: 1px solid var(--line);
+      font-weight: 740;
+    }
+
+    .chip.active {
+      color: #fff;
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .insights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .insight {
+      padding: 16px;
+      min-height: 150px;
+    }
+
+    .insight-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .line-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .line-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .line-item strong {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    .line-item small {
+      color: var(--muted);
+    }
+
+    .bar {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--surface-alt);
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .table-panel {
+      overflow: hidden;
+    }
+
+    .table-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .table-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .bulk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 1240px;
+      border-collapse: collapse;
+      background: var(--surface);
+    }
+
+    th,
+    td {
+      padding: 12px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      background: #fafbfc;
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      font-weight: 850;
+    }
+
+    td {
+      font-size: .92rem;
+    }
+
+    tbody tr:hover {
+      background: #fafbfc;
+    }
+
+    td small {
+      color: var(--muted);
+    }
+
+    .amount {
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .pill {
+      min-height: 25px;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .77rem;
+      font-weight: 820;
+      white-space: nowrap;
+    }
+
+    .pending {
+      color: var(--info);
+      background: var(--info-bg);
+    }
+
+    .paid {
+      color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .overdue {
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .partial,
+    .review {
+      color: var(--warning);
+      background: var(--warning-bg);
+    }
+
+    .row-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
+    .empty {
+      padding: 38px 18px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    .hidden,
+    #importFile {
+      display: none;
+    }
+
+    @media (max-width: 1280px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .form-panel {
+        position: static;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        width: min(100% - 24px, 1500px);
+        padding-top: 14px;
+      }
+
+      .topbar,
+      .two,
+      .metrics,
+      .toolbar,
+      .insights {
+        grid-template-columns: 1fr;
+      }
+
+      .actions,
+      .bulk-actions {
+        justify-content: flex-start;
+      }
+
+      .identity {
+        align-items: flex-start;
+      }
+
+      .brand-name {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="identity">
+        <div class="mark" aria-hidden="true">MG</div>
+        <div>
+          <h1 class="brand-name">Mauricio Gutierrez</h1>
+          <p class="subtitle">Portal corporativo de facturas pendientes · <span id="todayLine"></span></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" id="importBtn" type="button">Importar CSV</button>
+        <button class="btn secondary" id="exportBtn" type="button">Exportar CSV</button>
+        <button class="btn secondary" id="backupBtn" type="button">Respaldo</button>
+        <button class="btn secondary" id="seedBtn" type="button">Ejemplo</button>
+        <button class="btn warn" id="clearBtn" type="button">Vaciar</button>
+        <input id="importFile" type="file" accept=".csv,.json">
+      </div>
+    </header>
+
+    <main>
+      <aside class="panel form-panel">
+        <h2 class="section-title" id="formTitle">Nueva factura</h2>
+        <form id="invoiceForm">
+          <input type="hidden" id="recordId">
+          <label>
+            Tipo
+            <select id="type" required>
+              <option value="Proveedor">Proveedor</option>
+              <option value="Servicio">Servicio</option>
+              <option value="Honorarios">Honorarios</option>
+              <option value="Impuesto">Impuesto</option>
+              <option value="Reembolso">Reembolso</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </label>
+          <label>
+            Concepto
+            <input id="concept" type="text" placeholder="Publicidad, arriendo, honorarios..." required>
+          </label>
+          <div class="two">
+            <label>
+              Proveedor
+              <input id="supplier" type="text" placeholder="Empresa o persona" required>
+            </label>
+            <label>
+              Factura
+              <input id="invoiceNumber" type="text" placeholder="No. factura">
+            </label>
+          </div>
+          <div class="two">
+            <label>
+              Valor
+              <input id="amount" type="number" min="0" step="100" placeholder="0" required>
+            </label>
+            <label>
+              Vencimiento
+              <input id="dueDate" type="date" required>
+            </label>
+          </div>
+          <div class="two">
+            <label>
+              Asesor
+              <input id="advisor" type="text" placeholder="Responsable">
+            </label>
+            <label>
+              Area
+              <input id="area" type="text" placeholder="Comercial, financiero...">
+            </label>
+          </div>
+          <div class="two">
+            <label>
+              Prioridad
+              <select id="priority">
+                <option value="Media">Media</option>
+                <option value="Alta">Alta</option>
+                <option value="Baja">Baja</option>
+              </select>
+            </label>
+            <label>
+              Estado
+              <select id="status" required>
+                <option value="Pendiente">Pendiente</option>
+                <option value="En revision">En revision</option>
+                <option value="Parcial">Parcial</option>
+                <option value="Pagada">Pagada</option>
+              </select>
+            </label>
+          </div>
+          <div class="two">
+            <label>
+              Medio de pago
+              <select id="paymentMethod">
+                <option value="">Sin definir</option>
+                <option value="Transferencia">Transferencia</option>
+                <option value="PSE">PSE</option>
+                <option value="Tarjeta">Tarjeta</option>
+                <option value="Efectivo">Efectivo</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </label>
+            <label>
+              Fecha de pago
+              <input id="paidDate" type="date">
+            </label>
+          </div>
+          <label>
+            Observaciones
+            <textarea id="notes" placeholder="Condiciones, acuerdos o soporte pendiente"></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="btn" type="submit" id="saveBtn">Guardar</button>
+            <button class="btn secondary" type="button" id="cancelBtn">Cancelar</button>
+          </div>
+        </form>
+      </aside>
+
+      <section class="content">
+        <div class="metrics">
+          <div class="metric">
+            <span>Pendiente</span>
+            <strong id="pendingTotal">$0</strong>
+            <small id="pendingCount">0 facturas</small>
+          </div>
+          <div class="metric">
+            <span>Vencido</span>
+            <strong id="overdueTotal">$0</strong>
+            <small id="overdueCount">0 facturas</small>
+          </div>
+          <div class="metric">
+            <span>Proximos 7 dias</span>
+            <strong id="weekTotal">$0</strong>
+            <small id="weekCount">0 facturas</small>
+          </div>
+          <div class="metric">
+            <span>En revision</span>
+            <strong id="reviewTotal">$0</strong>
+            <small id="reviewCount">0 facturas</small>
+          </div>
+          <div class="metric">
+            <span>Pagado</span>
+            <strong id="paidTotal">$0</strong>
+            <small id="paidCount">0 facturas</small>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="toolbar">
+            <label>
+              Buscar
+              <input id="search" type="search" placeholder="Proveedor, factura, asesor, concepto">
+            </label>
+            <label>
+              Tipo
+              <select id="filterType">
+                <option value="Todos">Todos</option>
+                <option value="Proveedor">Proveedor</option>
+                <option value="Servicio">Servicio</option>
+                <option value="Honorarios">Honorarios</option>
+                <option value="Impuesto">Impuesto</option>
+                <option value="Reembolso">Reembolso</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </label>
+            <label>
+              Asesor
+              <input id="filterAdvisor" type="search" placeholder="Todos">
+            </label>
+            <label>
+              Area
+              <input id="filterArea" type="search" placeholder="Todas">
+            </label>
+            <label>
+              Orden
+              <select id="sortBy">
+                <option value="dueDate">Vencimiento</option>
+                <option value="amount">Valor</option>
+                <option value="priority">Prioridad</option>
+                <option value="supplier">Proveedor</option>
+              </select>
+            </label>
+          </div>
+          <div class="status-strip" id="statusStrip"></div>
+        </section>
+
+        <div class="insights">
+          <section class="panel insight">
+            <h2 class="section-title">Prioridad operativa</h2>
+            <div class="insight-list" id="urgentList"></div>
+          </section>
+          <section class="panel insight">
+            <h2 class="section-title">Pendiente por asesor</h2>
+            <div class="insight-list" id="advisorList"></div>
+          </section>
+        </div>
+
+        <section class="panel table-panel">
+          <div class="table-head">
+            <div>
+              <h2 class="section-title">Facturas registradas</h2>
+              <p id="resultLine">0 facturas</p>
+            </div>
+            <div class="bulk-actions">
+              <button class="btn secondary" type="button" id="selectVisibleBtn">Seleccionar visibles</button>
+              <button class="btn secondary" type="button" id="bulkReviewBtn">Enviar a revision</button>
+              <button class="btn secondary" type="button" id="bulkPaidBtn">Marcar pagadas</button>
+              <button class="btn warn" type="button" id="bulkDeleteBtn">Eliminar</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table aria-label="Facturas pendientes">
+              <thead>
+                <tr>
+                  <th><input id="checkAll" type="checkbox" aria-label="Seleccionar todo"></th>
+                  <th>Vence</th>
+                  <th>Proveedor</th>
+                  <th>Concepto</th>
+                  <th>Factura</th>
+                  <th>Tipo</th>
+                  <th>Asesor</th>
+                  <th>Area</th>
+                  <th>Prioridad</th>
+                  <th>Estado</th>
+                  <th>Valor</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+          <div class="empty hidden" id="emptyState">No hay facturas con esos filtros.</div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "mauricio_gutierrez_invoices_v2";
+    const STATUS_OPTIONS = ["Todos", "Pendiente", "En revision", "Parcial", "Pagada", "Vencida"];
+    const currency = new Intl.NumberFormat("es-CO", {
+      style: "currency",
+      currency: "COP",
+      maximumFractionDigits: 0
+    });
+    const dateFormatter = new Intl.DateTimeFormat("es-CO", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
+
+    const $ = (id) => document.getElementById(id);
+    const form = $("invoiceForm");
+    const fields = {
+      id: $("recordId"),
+      type: $("type"),
+      concept: $("concept"),
+      supplier: $("supplier"),
+      invoiceNumber: $("invoiceNumber"),
+      amount: $("amount"),
+      dueDate: $("dueDate"),
+      advisor: $("advisor"),
+      area: $("area"),
+      priority: $("priority"),
+      status: $("status"),
+      paymentMethod: $("paymentMethod"),
+      paidDate: $("paidDate"),
+      notes: $("notes")
+    };
+
+    let records = loadRecords();
+    let selected = new Set();
+    let statusFilter = "Todos";
+
+    function loadRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRecords() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function makeId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return `factura-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    function daysFromToday(dateValue) {
+      const today = new Date(`${todayISO()}T00:00:00`);
+      const due = new Date(`${dateValue}T00:00:00`);
+      return Math.ceil((due - today) / 86400000);
+    }
+
+    function isOverdue(record) {
+      return record.status !== "Pagada" && daysFromToday(record.dueDate) < 0;
+    }
+
+    function isDueThisWeek(record) {
+      const days = daysFromToday(record.dueDate);
+      return record.status !== "Pagada" && days >= 0 && days <= 7;
+    }
+
+    function visibleStatus(record) {
+      return isOverdue(record) ? "Vencida" : record.status;
+    }
+
+    function statusClass(record) {
+      if (isOverdue(record)) return "overdue";
+      if (record.status === "Pagada") return "paid";
+      if (record.status === "Parcial") return "partial";
+      if (record.status === "En revision") return "review";
+      return "pending";
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function normalizeText(value) {
+      return String(value || "").trim().toLowerCase();
+    }
+
+    function moneyTotal(list) {
+      return list.reduce((total, record) => total + Number(record.amount || 0), 0);
+    }
+
+    function activeRecords() {
+      return records.filter((record) => record.status !== "Pagada");
+    }
+
+    function getFilteredRecords() {
+      const search = normalizeText($("search").value);
+      const advisor = normalizeText($("filterAdvisor").value);
+      const area = normalizeText($("filterArea").value);
+      const type = $("filterType").value;
+      const sortBy = $("sortBy").value;
+
+      const filtered = records.filter((record) => {
+        const text = [
+          record.concept,
+          record.supplier,
+          record.invoiceNumber,
+          record.advisor,
+          record.area,
+          record.notes
+        ].join(" ").toLowerCase();
+        const matchesSearch = !search || text.includes(search);
+        const matchesAdvisor = !advisor || normalizeText(record.advisor).includes(advisor);
+        const matchesArea = !area || normalizeText(record.area).includes(area);
+        const matchesType = type === "Todos" || record.type === type;
+        const matchesStatus = statusFilter === "Todos" || visibleStatus(record) === statusFilter || record.status === statusFilter;
+        return matchesSearch && matchesAdvisor && matchesArea && matchesType && matchesStatus;
+      });
+
+      return filtered.sort((a, b) => {
+        if (sortBy === "amount") return Number(b.amount) - Number(a.amount);
+        if (sortBy === "priority") {
+          const order = { Alta: 0, Media: 1, Baja: 2 };
+          return order[a.priority] - order[b.priority] || a.dueDate.localeCompare(b.dueDate);
+        }
+        if (sortBy === "supplier") return String(a.supplier).localeCompare(String(b.supplier));
+        return a.dueDate.localeCompare(b.dueDate);
+      });
+    }
+
+    function renderStatusStrip() {
+      $("statusStrip").innerHTML = STATUS_OPTIONS.map((status) => {
+        const count = status === "Todos"
+          ? records.length
+          : records.filter((record) => visibleStatus(record) === status || record.status === status).length;
+        const active = status === statusFilter ? " active" : "";
+        return `<button class="chip${active}" type="button" data-status="${status}">${status} · ${count}</button>`;
+      }).join("");
+
+      document.querySelectorAll("[data-status]").forEach((button) => {
+        button.addEventListener("click", () => {
+          statusFilter = button.dataset.status;
+          render();
+        });
+      });
+    }
+
+    function updateMetrics() {
+      const active = activeRecords();
+      const overdue = records.filter(isOverdue);
+      const week = records.filter(isDueThisWeek);
+      const review = records.filter((record) => record.status === "En revision");
+      const paid = records.filter((record) => record.status === "Pagada");
+
+      $("pendingTotal").textContent = currency.format(moneyTotal(active));
+      $("pendingCount").textContent = `${active.length} facturas`;
+      $("overdueTotal").textContent = currency.format(moneyTotal(overdue));
+      $("overdueCount").textContent = `${overdue.length} facturas`;
+      $("weekTotal").textContent = currency.format(moneyTotal(week));
+      $("weekCount").textContent = `${week.length} facturas`;
+      $("reviewTotal").textContent = currency.format(moneyTotal(review));
+      $("reviewCount").textContent = `${review.length} facturas`;
+      $("paidTotal").textContent = currency.format(moneyTotal(paid));
+      $("paidCount").textContent = `${paid.length} facturas`;
+    }
+
+    function renderInsights() {
+      const urgent = activeRecords()
+        .sort((a, b) => daysFromToday(a.dueDate) - daysFromToday(b.dueDate) || Number(b.amount) - Number(a.amount))
+        .slice(0, 4);
+
+      $("urgentList").innerHTML = urgent.length
+        ? urgent.map((record) => `
+          <div class="line-item">
+            <div>
+              <strong>${escapeHtml(record.supplier)}</strong>
+              <small>${escapeHtml(record.concept)} · ${visibleStatus(record)} · ${dateFormatter.format(new Date(`${record.dueDate}T00:00:00`))}</small>
+            </div>
+            <strong>${currency.format(Number(record.amount || 0))}</strong>
+          </div>
+        `).join("")
+        : `<div class="empty">Sin facturas pendientes.</div>`;
+
+      const byAdvisor = activeRecords().reduce((map, record) => {
+        const name = record.advisor || "Sin asesor";
+        map[name] = map[name] || { count: 0, total: 0 };
+        map[name].count += 1;
+        map[name].total += Number(record.amount || 0);
+        return map;
+      }, {});
+      const advisorRows = Object.entries(byAdvisor)
+        .sort((a, b) => b[1].total - a[1].total)
+        .slice(0, 5);
+      const max = Math.max(...advisorRows.map(([, item]) => item.total), 1);
+
+      $("advisorList").innerHTML = advisorRows.length
+        ? advisorRows.map(([name, item]) => `
+          <div class="line-item">
+            <div>
+              <strong>${escapeHtml(name)}</strong>
+              <small>${item.count} facturas · ${currency.format(item.total)}</small>
+              <div class="bar"><span style="width:${Math.max(8, Math.round((item.total / max) * 100))}%"></span></div>
+            </div>
+            <strong>${Math.round((item.total / max) * 100)}%</strong>
+          </div>
+        `).join("")
+        : `<div class="empty">Sin asesores asignados.</div>`;
+    }
+
+    function renderTable() {
+      const visible = getFilteredRecords();
+      const body = $("recordsBody");
+      selected = new Set([...selected].filter((id) => records.some((record) => record.id === id)));
+      $("resultLine").textContent = `${visible.length} de ${records.length} facturas · ${selected.size} seleccionadas`;
+      $("emptyState").classList.toggle("hidden", visible.length !== 0);
+      $("checkAll").checked = visible.length > 0 && visible.every((record) => selected.has(record.id));
+
+      body.innerHTML = visible.map((record) => {
+        const checked = selected.has(record.id) ? "checked" : "";
+        return `
+          <tr>
+            <td><input type="checkbox" data-check="${record.id}" ${checked} aria-label="Seleccionar factura"></td>
+            <td>${dateFormatter.format(new Date(`${record.dueDate}T00:00:00`))}</td>
+            <td><strong>${escapeHtml(record.supplier)}</strong></td>
+            <td>
+              ${escapeHtml(record.concept)}
+              ${record.notes ? `<br><small>${escapeHtml(record.notes)}</small>` : ""}
+            </td>
+            <td>${escapeHtml(record.invoiceNumber)}</td>
+            <td>${escapeHtml(record.type)}</td>
+            <td>${escapeHtml(record.advisor)}</td>
+            <td>${escapeHtml(record.area)}</td>
+            <td>${escapeHtml(record.priority)}</td>
+            <td><span class="pill ${statusClass(record)}">${visibleStatus(record)}</span></td>
+            <td class="amount">${currency.format(Number(record.amount || 0))}</td>
+            <td>
+              <div class="row-actions">
+                <button class="icon-btn" type="button" title="Editar" onclick="editRecord('${record.id}')">Editar</button>
+                <button class="icon-btn" type="button" title="Pagada" onclick="payRecord('${record.id}')">OK</button>
+                <button class="icon-btn" type="button" title="Eliminar" onclick="deleteRecord('${record.id}')">X</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-check]").forEach((checkbox) => {
+        checkbox.addEventListener("change", () => {
+          checkbox.checked ? selected.add(checkbox.dataset.check) : selected.delete(checkbox.dataset.check);
+          renderTable();
+        });
+      });
+    }
+
+    function render() {
+      renderStatusStrip();
+      updateMetrics();
+      renderInsights();
+      renderTable();
+    }
+
+    function resetForm() {
+      form.reset();
+      fields.id.value = "";
+      fields.dueDate.value = todayISO();
+      fields.paidDate.value = "";
+      $("formTitle").textContent = "Nueva factura";
+      $("saveBtn").textContent = "Guardar";
+    }
+
+    function formRecord() {
+      const status = fields.status.value;
+      return {
+        id: fields.id.value || makeId(),
+        type: fields.type.value,
+        concept: fields.concept.value.trim(),
+        supplier: fields.supplier.value.trim(),
+        invoiceNumber: fields.invoiceNumber.value.trim(),
+        amount: Number(fields.amount.value || 0),
+        dueDate: fields.dueDate.value,
+        advisor: fields.advisor.value.trim(),
+        area: fields.area.value.trim(),
+        priority: fields.priority.value,
+        status,
+        paymentMethod: fields.paymentMethod.value,
+        paidDate: status === "Pagada" ? (fields.paidDate.value || todayISO()) : fields.paidDate.value,
+        notes: fields.notes.value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function upsertRecord(record) {
+      const index = records.findIndex((item) => item.id === record.id);
+      if (index >= 0) records[index] = record;
+      else records.push(record);
+      saveRecords();
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      upsertRecord(formRecord());
+      resetForm();
+      render();
+    });
+
+    $("cancelBtn").addEventListener("click", resetForm);
+    ["search", "filterType", "filterAdvisor", "filterArea", "sortBy"].forEach((id) => {
+      $(id).addEventListener("input", render);
+    });
+
+    $("checkAll").addEventListener("change", () => {
+      const visible = getFilteredRecords();
+      if ($("checkAll").checked) visible.forEach((record) => selected.add(record.id));
+      else visible.forEach((record) => selected.delete(record.id));
+      renderTable();
+    });
+
+    $("selectVisibleBtn").addEventListener("click", () => {
+      getFilteredRecords().forEach((record) => selected.add(record.id));
+      renderTable();
+    });
+
+    function updateSelected(status) {
+      if (!selected.size) return;
+      records = records.map((record) => selected.has(record.id)
+        ? {
+            ...record,
+            status,
+            paidDate: status === "Pagada" ? todayISO() : record.paidDate,
+            updatedAt: new Date().toISOString()
+          }
+        : record
+      );
+      selected.clear();
+      saveRecords();
+      render();
+    }
+
+    $("bulkReviewBtn").addEventListener("click", () => updateSelected("En revision"));
+    $("bulkPaidBtn").addEventListener("click", () => updateSelected("Pagada"));
+    $("bulkDeleteBtn").addEventListener("click", () => {
+      if (!selected.size || !confirm("Eliminar las facturas seleccionadas?")) return;
+      records = records.filter((record) => !selected.has(record.id));
+      selected.clear();
+      saveRecords();
+      render();
+    });
+
+    window.editRecord = function editRecord(id) {
+      const record = records.find((item) => item.id === id);
+      if (!record) return;
+      fields.id.value = record.id;
+      fields.type.value = record.type;
+      fields.concept.value = record.concept;
+      fields.supplier.value = record.supplier;
+      fields.invoiceNumber.value = record.invoiceNumber;
+      fields.amount.value = record.amount;
+      fields.dueDate.value = record.dueDate;
+      fields.advisor.value = record.advisor;
+      fields.area.value = record.area || "";
+      fields.priority.value = record.priority;
+      fields.status.value = record.status;
+      fields.paymentMethod.value = record.paymentMethod || "";
+      fields.paidDate.value = record.paidDate || "";
+      fields.notes.value = record.notes;
+      $("formTitle").textContent = "Editar factura";
+      $("saveBtn").textContent = "Actualizar";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.payRecord = function payRecord(id) {
+      records = records.map((record) => record.id === id
+        ? { ...record, status: "Pagada", paidDate: todayISO(), updatedAt: new Date().toISOString() }
+        : record
+      );
+      selected.delete(id);
+      saveRecords();
+      render();
+    };
+
+    window.deleteRecord = function deleteRecord(id) {
+      if (!confirm("Eliminar esta factura?")) return;
+      records = records.filter((record) => record.id !== id);
+      selected.delete(id);
+      saveRecords();
+      render();
+    };
+
+    function csvEscape(value) {
+      return `"${String(value ?? "").replaceAll('"', '""')}"`;
+    }
+
+    function exportCsv() {
+      const columns = [
+        ["tipo", "type"],
+        ["concepto", "concept"],
+        ["proveedor", "supplier"],
+        ["factura", "invoiceNumber"],
+        ["valor", "amount"],
+        ["vencimiento", "dueDate"],
+        ["asesor", "advisor"],
+        ["area", "area"],
+        ["prioridad", "priority"],
+        ["estado", "status"],
+        ["medio_pago", "paymentMethod"],
+        ["fecha_pago", "paidDate"],
+        ["observaciones", "notes"]
+      ];
+      const rows = records.map((record) => columns.map(([, key]) => csvEscape(record[key])).join(","));
+      downloadFile(`mauricio-gutierrez-facturas-${todayISO()}.csv`, [columns.map(([label]) => label).join(","), ...rows].join("\n"), "text/csv;charset=utf-8");
+    }
+
+    function downloadFile(name, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = name;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    $("exportBtn").addEventListener("click", exportCsv);
+    $("backupBtn").addEventListener("click", () => {
+      downloadFile(`mauricio-gutierrez-respaldo-${todayISO()}.json`, JSON.stringify(records, null, 2), "application/json;charset=utf-8");
+    });
+
+    $("importBtn").addEventListener("click", () => $("importFile").click());
+    $("importFile").addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const text = await file.text();
+      if (file.name.toLowerCase().endsWith(".json")) {
+        records = JSON.parse(text).map((record) => ({ ...record, id: record.id || makeId() }));
+      } else {
+        records = parseCsv(text);
+      }
+      selected.clear();
+      saveRecords();
+      render();
+      event.target.value = "";
+    });
+
+    function parseCsv(text) {
+      const rows = text.trim().split(/\r?\n/).map((row) => row.split(",").map((value) => value.replace(/^"|"$/g, "").replaceAll('""', '"')));
+      const header = rows.shift().map((item) => normalizeText(item));
+      const keyMap = {
+        tipo: "type",
+        concepto: "concept",
+        proveedor: "supplier",
+        factura: "invoiceNumber",
+        valor: "amount",
+        vencimiento: "dueDate",
+        asesor: "advisor",
+        area: "area",
+        prioridad: "priority",
+        estado: "status",
+        medio_pago: "paymentMethod",
+        fecha_pago: "paidDate",
+        observaciones: "notes"
+      };
+      return rows.filter((row) => row.length > 1).map((row) => {
+        const record = {
+          id: makeId(),
+          type: "Proveedor",
+          concept: "",
+          supplier: "",
+          invoiceNumber: "",
+          amount: 0,
+          dueDate: todayISO(),
+          advisor: "",
+          area: "",
+          priority: "Media",
+          status: "Pendiente",
+          paymentMethod: "",
+          paidDate: "",
+          notes: "",
+          updatedAt: new Date().toISOString()
+        };
+        header.forEach((column, index) => {
+          const key = keyMap[column];
+          if (key) record[key] = key === "amount" ? Number(row[index] || 0) : row[index] || "";
+        });
+        return record;
+      });
+    }
+
+    $("clearBtn").addEventListener("click", () => {
+      if (!confirm("Vaciar todas las facturas guardadas?")) return;
+      records = [];
+      selected.clear();
+      saveRecords();
+      resetForm();
+      render();
+    });
+
+    $("seedBtn").addEventListener("click", () => {
+      const base = [
+        ["Proveedor", "Campana digital mensual", "Agencia Nova", "FV-1042", 2450000, "Laura Mejia", "Comercial", "Alta"],
+        ["Servicio", "Internet oficina", "Claro Empresas", "CE-7714", 289000, "Andres Rojas", "Administracion", "Media"],
+        ["Honorarios", "Asesoria contable", "Consultores G&A", "HC-238", 1650000, "Maria Torres", "Finanzas", "Alta"],
+        ["Impuesto", "Retencion pendiente", "DIAN", "IMP-0626", 980000, "Mauricio Gutierrez", "Finanzas", "Media"],
+        ["Reembolso", "Viaticos comerciales", "Equipo comercial", "RB-041", 430000, "Laura Mejia", "Comercial", "Baja"]
+      ];
+      const today = new Date();
+      const examples = base.map((item, index) => {
+        const due = new Date(today);
+        due.setDate(today.getDate() + (index * 4) - 5);
+        return {
+          id: makeId(),
+          type: item[0],
+          concept: item[1],
+          supplier: item[2],
+          invoiceNumber: item[3],
+          amount: item[4],
+          dueDate: due.toISOString().slice(0, 10),
+          advisor: item[5],
+          area: item[6],
+          priority: item[7],
+          status: index === 2 ? "En revision" : "Pendiente",
+          paymentMethod: "",
+          paidDate: "",
+          notes: "",
+          updatedAt: new Date().toISOString()
+        };
+      });
+      records = [...examples, ...records];
+      saveRecords();
+      render();
+    });
+
+    $("todayLine").textContent = dateFormatter.format(new Date());
+    resetForm();
+    render();
+  </script>
+</body>
+</html>
